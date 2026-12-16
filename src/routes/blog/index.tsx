@@ -11,7 +11,7 @@ const MetaData = {
 };
 
 export const Route = createFileRoute('/blog/')({
-  loader: () => listPosts({ data: { limit: 9 } }),
+  loader: () => listPosts({ data: {} }),
   head: () => ({
     meta: [
       { title: 'FrcGustavo | Blog' },

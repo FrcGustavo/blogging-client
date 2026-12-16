@@ -2,11 +2,12 @@ import { createServerFn } from '@tanstack/react-start';
 import PostsService from './posts.server';
 
 export const listPosts = createServerFn({ method: 'GET' })
-  .validator((data: { limit: number }) => {
-    if (!Number.isSafeInteger(data?.limit) || data.limit < 0) {
+  .validator((data: { limit?: number }) => {
+    const limit = data?.limit;
+    if (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 0)) {
       throw new Error('Expected a non-negative post limit');
     }
-    return data;
+    return { limit };
   })
   .handler(({ data }) => PostsService.getAll(data));
 
